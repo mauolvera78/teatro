@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>México Vive el Teatro Infantil — Producciones desde 1999</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6B3FA0;
+    --purple-deep:#4E2A78;
+    --purple-soft:#8B5FBF;
+    --teal:#3FBFB0;
+    --coral:#E94B5A;
+    --orange:#F08A2C;
+    --yellow:#FFC93C;
+    --cream:#FFF7EC;
+    --ink:#2A1A3E;
+    --muted:#6F5E83;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:80;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(78,42,120,0.0);
+    transition:background .35s ease, backdrop-filter .35s ease, box-shadow .35s ease;
+  }
+  .nav.scrolled{background:rgba(78,42,120,0.92);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+  .nav-logo img{width:42px;height:42px;border-radius:10px;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .nav-logo .nl-name{font-family:'Fredoka',sans-serif;letter-spacing:.5px;font-size:15px;line-height:1}
+  .nav-logo .nl-sub{font-size:10px;opacity:.8;letter-spacing:2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:#fff;font-weight:500;font-size:14px;opacity:.9;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{background:#25D366;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(37,211,102,.4);transition:transform .2s}
+  .nav-cta:hover{transform:translateY(-2px)}
+  @media(max-width:780px){
+    .nav-links{display:none}
+    .nav{padding:10px 16px}
+  }
+
+  /* ============ HERO FIJO ============ */
+  .hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    min-height:580px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+  }
+
+  /* Imagen de fondo */
+  .hero-img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:right center;
+    z-index:0;
+    animation:heroPan 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroPan{
+    from{transform:scale(1.04) translateX(8px)}
+    to{transform:scale(1) translateX(0)}
+  }
+
+  /* Overlay de izquierda a derecha — oscuro donde va el texto */
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(
+      108deg,
+      rgba(10,3,22,.92) 0%,
+      rgba(10,3,22,.82) 28%,
+      rgba(10,3,22,.52) 50%,
+      rgba(0,0,0,.12) 68%,
+      transparent 100%
+    );
+  }
+  /* Borde inferior degradado para suavizar la transición con la sección siguiente */
+  .hero-overlay::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:180px;
+    background:linear-gradient(to bottom,transparent,rgba(10,3,22,.55));
+  }
+
+  /* Contenido del hero */
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:560px;
+    margin-left:7%;
+    color:#fff;
+    animation:heroIn 1s cubic-bezier(.22,.61,.36,1) .2s both;
+  }
+  @keyframes heroIn{
+    from{opacity:0;transform:translateY(32px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+    color:var(--yellow);
+    background:rgba(255,201,60,.12);
+    padding:8px 16px;border-radius:999px;
+    margin-bottom:22px;
+    border:1px solid rgba(255,201,60,.28);
+  }
+  .hero-title{
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(32px,5.2vw,66px);
+    font-weight:700;line-height:1.08;
+    letter-spacing:-.02em;
+    text-shadow:0 4px 40px rgba(0,0,0,.65);
+    margin-bottom:18px;
+  }
+  .hero-title em{
+    font-style:normal;
+    color:var(--yellow);
+  }
+  .hero-subtitle{
+    font-size:clamp(15px,1.7vw,18px);
+    line-height:1.65;
+    opacity:.92;
+    margin-bottom:38px;
+    max-width:48ch;
+    text-shadow:0 2px 14px rgba(0,0,0,.45);
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+  .btn-hero-wa{
+    background:#25D366;color:#fff;font-weight:700;font-size:15px;
+    padding:16px 26px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:10px;
+    box-shadow:0 10px 32px rgba(37,211,102,.52);
+    transition:transform .25s,box-shadow .25s;
+    white-space:nowrap;
+  }
+  .btn-hero-wa:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(37,211,102,.68)}
+
+  .btn-hero-sec{
+    color:#fff;font-weight:600;font-size:15px;
+    padding:16px 26px;border-radius:999px;
+    border:2px solid rgba(255,255,255,.45);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:background .25s,border-color .25s;
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(4px);
+    white-space:nowrap;
+  }
+  .btn-hero-sec:hover{background:rgba(255,255,255,.18);border-color:#fff}
+
+  /* Scroll hint */
+  .hero-scroll-hint{
+    position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+    color:rgba(255,255,255,.55);text-align:center;z-index:5;
+    font-size:10px;letter-spacing:3px;text-transform:uppercase;
+    pointer-events:none;
+    animation:heroIn 1s ease 1.2s both;
+  }
+  .hero-scroll-hint .sh-arrow{
+    width:20px;height:32px;border:2px solid rgba(255,255,255,.4);border-radius:12px;
+    margin:8px auto 0;position:relative;
+  }
+  .hero-scroll-hint .sh-arrow::after{
+    content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+    width:3px;height:7px;border-radius:2px;background:#fff;
+    animation:scrollDot 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollDot{0%,100%{transform:translate(-50%,0);opacity:1}50%{transform:translate(-50%,8px);opacity:.3}}
+
+  /* Mobile hero */
+  @media(max-width:768px){
+    .hero-content{
+      margin-left:0;
+      margin:auto;
+      text-align:center;
+      max-width:100%;
+      padding:0 22px;
+    }
+    .hero-overlay{
+      background:rgba(8,3,18,.68);
+    }
+    .hero-overlay::after{display:none}
+    .hero-ctas{justify-content:center}
+    .hero-title{font-size:clamp(28px,7.5vw,42px)}
+    .hero-scroll-hint{display:none}
+    .btn-hero-wa,.btn-hero-sec{font-size:14px;padding:14px 20px}
+  }
+  @media(max-width:420px){
+    .hero-ctas{flex-direction:column;align-items:stretch}
+    .btn-hero-wa,.btn-hero-sec{justify-content:center}
+  }
+
+  /* ============ DETRÁS DEL TELÓN (editorial) ============ */
+  .behind-curtain{
+    background:linear-gradient(180deg,#1d0f33 0%,#2a1550 60%,#1d0f33 100%);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  /* Estrellas decorativas de fondo */
+  .behind-curtain::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 8% 18%, #FFC93C 2px, transparent 2.5px),
+      radial-gradient(circle at 92% 12%, #3FBFB0 2.5px, transparent 3px),
+      radial-gradient(circle at 15% 72%, #E94B5A 1.5px, transparent 2px),
+      radial-gradient(circle at 88% 68%, #F08A2C 2px, transparent 2.5px),
+      radial-gradient(circle at 50% 8%, #FFC93C 1.5px, transparent 2px),
+      radial-gradient(circle at 35% 90%, #3FBFB0 1.5px, transparent 2px),
+      radial-gradient(circle at 72% 82%, #FFC93C 2px, transparent 2.5px),
+      radial-gradient(circle at 25% 40%, #E94B5A 1px, transparent 1.5px),
+      radial-gradient(circle at 78% 35%, #3FBFB0 1px, transparent 1.5px);
+    animation:twinkle 4s ease-in-out infinite alternate;
+    opacity:.6;
+  }
+  /* Telón superior decorativo */
+  .behind-curtain::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,#E94B5A,#F08A2C,#FFC93C,#3FBFB0,#6B3FA0,#E94B5A);
+    opacity:.7;
+  }
+  @keyframes twinkle{0%{opacity:.3}100%{opacity:.7}}
+
+  .bc-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+
+  /* Header de sección */
+  .bc-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:40px;margin-bottom:70px;flex-wrap:wrap;
+  }
+  .bc-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+    color:var(--yellow);background:rgba(255,201,60,.10);
+    padding:8px 16px;border-radius:999px;margin-bottom:18px;
+    border:1px solid rgba(255,201,60,.2);
+  }
+  .bc-title{
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(36px,5vw,60px);
+    font-weight:700;line-height:1.05;letter-spacing:-.02em;
+    color:#fff;
+  }
+  .bc-title span{color:var(--yellow)}
+  .bc-sub{
+    color:rgba(255,255,255,.72);font-size:17px;line-height:1.65;
+    max-width:52ch;margin-top:16px;
+  }
+
+  /* Layout editorial — foto grande + tarjetas */
+  .bc-layout{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:20px;
+    margin-bottom:60px;
+  }
+
+  /* Foto principal grande */
+  .bc-main-photo{
+    grid-row:span 2;
+    border-radius:24px;overflow:hidden;
+    position:relative;min-height:540px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .bc-main-photo img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    display:block;
+    transition:transform .6s ease;
+  }
+  .bc-main-photo:hover img{transform:scale(1.04)}
+  .bc-main-photo .bc-photo-caption{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:28px 24px 22px;
+    background:linear-gradient(to top,rgba(10,3,22,.9) 0%,transparent 100%);
+    font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+    color:rgba(255,255,255,.75);font-weight:500;
+  }
+  .bc-main-photo .bc-photo-caption strong{
+    display:block;font-family:'Fredoka',sans-serif;
+    font-size:22px;color:#fff;letter-spacing:0;text-transform:none;
+    margin-bottom:4px;font-weight:600;
+  }
+
+  /* Foto secundaria */
+  .bc-side-photo{
+    border-radius:20px;overflow:hidden;position:relative;
+    min-height:240px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+    background:#1d0f33;
+  }
+  .bc-side-photo img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    display:block;opacity:.88;
+    transition:opacity .4s ease, transform .5s ease;
+  }
+  .bc-side-photo:hover img{opacity:1;transform:scale(1.03)}
+  .bc-side-photo .bc-side-tag{
+    position:absolute;top:14px;left:14px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    padding:6px 14px;border-radius:999px;
+  }
+
+  /* Tarjetas de valor */
+  .bc-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .bc-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:22px;padding:32px 26px;
+    position:relative;overflow:hidden;
+    transition:background .3s,transform .3s,box-shadow .3s;
+    backdrop-filter:blur(4px);
+  }
+  .bc-card:hover{
+    background:rgba(255,255,255,.10);
+    transform:translateY(-5px);
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+  }
+  /* Acento de color en esquina */
+  .bc-card::before{
+    content:"";position:absolute;top:0;left:0;
+    width:60px;height:3px;border-radius:0 0 3px 0;
+  }
+  .bc-card.c1::before{background:linear-gradient(90deg,#E94B5A,#F08A2C)}
+  .bc-card.c2::before{background:linear-gradient(90deg,#3FBFB0,#FFC93C)}
+  .bc-card.c3::before{background:linear-gradient(90deg,#6B3FA0,#3FBFB0)}
+
+  .bc-card .bc-card-icon{
+    width:52px;height:52px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;margin-bottom:18px;
+  }
+  .bc-card.c1 .bc-card-icon{background:linear-gradient(135deg,rgba(233,75,90,.25),rgba(240,138,44,.25));border:1px solid rgba(233,75,90,.3)}
+  .bc-card.c2 .bc-card-icon{background:linear-gradient(135deg,rgba(63,191,176,.25),rgba(255,201,60,.25));border:1px solid rgba(63,191,176,.3)}
+  .bc-card.c3 .bc-card-icon{background:linear-gradient(135deg,rgba(107,63,160,.25),rgba(63,191,176,.25));border:1px solid rgba(107,63,160,.3)}
+
+  .bc-card h4{
+    font-family:'Fredoka',sans-serif;font-size:22px;
+    color:#fff;margin-bottom:10px;font-weight:600;
+  }
+  .bc-card p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.70)}
+
+  /* Foto de galería inferior — fila de 3 */
+  .bc-gallery-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .bc-gphoto{
+    border-radius:18px;overflow:hidden;
+    aspect-ratio:4/3;position:relative;
+    cursor:pointer;
+    box-shadow:0 12px 36px rgba(0,0,0,.3);
+  }
+  .bc-gphoto img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+    display:block;
+  }
+  .bc-gphoto:hover img{transform:scale(1.07)}
+  .bc-gphoto::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 50%,rgba(10,3,22,.65));
+    transition:opacity .3s;
+  }
+  .bc-gphoto:hover::after{opacity:.5}
+  .bc-gphoto .bc-gphoto-label{
+    position:absolute;bottom:14px;left:16px;
+    font-size:12px;font-weight:600;color:#fff;
+    letter-spacing:.5px;z-index:2;
+    text-shadow:0 2px 8px rgba(0,0,0,.6);
+  }
+
+  /* CTA de sección */
+  .bc-cta-row{
+    margin-top:50px;text-align:center;
+  }
+  .bc-cta-row p{
+    color:rgba(255,255,255,.65);font-size:15px;margin-bottom:20px;
+  }
+
+  @media(max-width:980px){
+    .bc-layout{grid-template-columns:1fr;grid-template-rows:auto}
+    .bc-main-photo{grid-row:auto;min-height:380px}
+    .bc-cards{grid-template-columns:1fr}
+    .bc-gallery-row{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:600px){
+    .bc-head{margin-bottom:44px}
+    .bc-gallery-row{grid-template-columns:1fr}
+    .bc-layout{gap:14px}
+  }
+
+  /* ============ SECTIONS ============ */
+  .section{padding:110px 28px;position:relative}
+  .section .inner{max-width:1200px;margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    font-weight:600;color:var(--purple);
+    background:rgba(107,63,160,.08);
+    padding:8px 16px;border-radius:999px;
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+  .section-title{
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(34px,5vw,58px);
+    font-weight:700;line-height:1.05;letter-spacing:-.02em;
+    color:var(--ink);max-width:18ch;
+  }
+  .section-title .accent{color:var(--coral)}
+  .section-title .accent.teal{color:var(--teal)}
+  .section-title .accent.orange{color:var(--orange)}
+  .section-sub{
+    margin-top:18px;color:var(--muted);font-size:17px;line-height:1.6;max-width:60ch;
+  }
+
+  /* ============ SERVICIOS ============ */
+  .services-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .service{
+    position:relative;
+    border-radius:28px;padding:36px 30px 32px;
+    color:#fff;overflow:hidden;
+    min-height:340px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 18px 40px rgba(78,42,120,.12);
+  }
+  .service:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(78,42,120,.22)}
+  .service.s1{background:linear-gradient(140deg,#6B3FA0 0%,#4E2A78 100%)}
+  .service.s2{background:linear-gradient(140deg,#3FBFB0 0%,#2A8A7E 100%)}
+  .service.s3{background:linear-gradient(140deg,#F08A2C 0%,#E94B5A 100%)}
+  /* Subtle texture on service cards */
+  .service::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 85% 85%, rgba(255,255,255,.10) 0%, transparent 45%),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 14px);
+    pointer-events:none;
+  }
+  .service .num{font-family:'Fredoka',sans-serif;font-size:14px;opacity:.7;letter-spacing:3px;position:relative;z-index:1}
+  .service h3{font-family:'Fredoka',sans-serif;font-size:34px;line-height:1.05;margin-top:14px;font-weight:700;position:relative;z-index:1}
+  .service p{margin-top:14px;font-size:15px;line-height:1.55;opacity:.92;position:relative;z-index:1}
+  .service .features{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .service .features span{font-size:11px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-weight:500}
+  .service .icon{
+    position:absolute;top:24px;right:24px;z-index:1;
+    width:54px;height:54px;border-radius:16px;
+    background:rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+  }
+  /* Photo texture inside service cards */
+  .service .svc-photo{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    opacity:.1;mix-blend-mode:luminosity;
+    z-index:0;
+  }
+  @media(max-width:880px){.services-grid{grid-template-columns:1fr}}
+
+  /* ============ OBRAS ============ */
+  .obras-section{background:linear-gradient(180deg,var(--cream) 0%, #F5E9D9 100%)}
+  .obras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+  .obra{
+    background:#fff;border-radius:24px;overflow:hidden;
+    box-shadow:0 14px 36px rgba(78,42,120,.10);
+    transition:transform .35s ease, box-shadow .35s ease;
+    display:flex;flex-direction:column;
+  }
+  .obra:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(78,42,120,.18)}
+  .obra-img{
+    position:relative;aspect-ratio:4/3;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  /* Fallback gradient backgrounds */
+  .o1 .obra-img{background:linear-gradient(135deg,#E94B5A,#F08A2C)}
+  .o2 .obra-img{background:linear-gradient(135deg,#3FBFB0,#6B3FA0)}
+  .o3 .obra-img{background:linear-gradient(135deg,#FFC93C,#F08A2C)}
+  .o4 .obra-img{background:linear-gradient(135deg,#6B3FA0,#E94B5A)}
+  .o5 .obra-img{background:linear-gradient(135deg,#3FBFB0,#FFC93C)}
+  .o6 .obra-img{background:linear-gradient(135deg,#F08A2C,#6B3FA0)}
+  /* Photo layer */
+  .obra-photo{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    z-index:0;
+  }
+  /* Gradient overlay per obra */
+  .obra-img::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  }
+  .o1 .obra-img::after{background:linear-gradient(135deg,rgba(233,75,90,.72),rgba(240,138,44,.72))}
+  .o2 .obra-img::after{background:linear-gradient(135deg,rgba(63,191,176,.72),rgba(107,63,160,.72))}
+  .o3 .obra-img::after{background:linear-gradient(135deg,rgba(255,201,60,.65),rgba(240,138,44,.72))}
+  .o4 .obra-img::after{background:linear-gradient(135deg,rgba(107,63,160,.72),rgba(233,75,90,.72))}
+  .o5 .obra-img::after{background:linear-gradient(135deg,rgba(63,191,176,.65),rgba(255,201,60,.72))}
+  .o6 .obra-img::after{background:linear-gradient(135deg,rgba(240,138,44,.65),rgba(107,63,160,.72))}
+  /* Badge */
+  .obra-img .badge{
+    position:absolute;top:14px;left:14px;z-index:3;
+    background:rgba(255,255,255,.95);color:var(--purple);
+    font-family:'Poppins';font-size:10px;font-weight:700;letter-spacing:1.5px;
+    padding:6px 12px;border-radius:999px;text-transform:uppercase;
+  }
+  /* Title text */
+  .obra-titulo{
+    position:relative;z-index:2;
+    color:#fff;font-family:'Fredoka',sans-serif;
+    font-size:34px;line-height:1.05;
+    text-align:center;padding:24px;
+    text-shadow:0 4px 20px rgba(0,0,0,.60);
+  }
+  .obra-body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .obra-body h4{font-family:'Fredoka',sans-serif;font-size:24px;font-weight:600;color:var(--ink)}
+  .obra-meta{display:flex;flex-wrap:wrap;gap:8px}
+  .meta-pill{
+    font-size:12px;font-weight:500;
+    background:rgba(107,63,160,.08);color:var(--purple-deep);
+    padding:6px 12px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .meta-pill.teal{background:rgba(63,191,176,.12);color:#1f7a70}
+  .meta-pill.coral{background:rgba(233,75,90,.10);color:#b8323e}
+  .obra p{font-size:14px;color:var(--muted);line-height:1.55;margin-top:-4px}
+  .obra-foot{
+    margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;border-top:1px dashed rgba(107,63,160,.18);
+  }
+  .obra-foot .price{font-family:'Fredoka',sans-serif;font-size:22px;color:var(--ink);font-weight:600}
+  .obra-foot .price small{font-family:'Poppins';font-size:11px;color:var(--muted);font-weight:400;display:block;margin-top:-2px}
+  .obra-btn{
+    background:var(--purple);color:#fff;font-weight:600;font-size:13px;
+    padding:10px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+    transition:background .2s, transform .2s;
+  }
+  .obra-btn:hover{background:var(--coral);transform:translateY(-2px)}
+  @media(max-width:980px){.obras-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.obras-grid{grid-template-columns:1fr}}
+
+  /* ============ GALERÍA (CSS heredado eliminado — sección reemplazada por behind-curtain) ============ */
+
+  /* ============ TESTIMONIOS ============ */
+  .testimonios-section{
+    background:linear-gradient(
+      180deg,
+      var(--cream) 0%,
+      #fff 100%
+    );
+    position:relative;
+  }
+  .testimonios-section::before{
+    content:"";position:absolute;inset:0;
+    background:url(https://picsum.photos/seed/crowd8/1600/900) center/cover;
+    opacity:.035;
+    pointer-events:none;
+  }
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;position:relative;z-index:1}
+  .testi{
+    background:#fff;border-radius:24px;padding:30px;
+    box-shadow:0 14px 36px rgba(78,42,120,.08);
+    border:1px solid rgba(107,63,160,.06);
+    display:flex;flex-direction:column;gap:18px;
+    position:relative;
+    transition:box-shadow .3s, transform .3s;
+  }
+  .testi:hover{box-shadow:0 22px 50px rgba(78,42,120,.14);transform:translateY(-4px)}
+  .testi .quote{
+    font-family:'Fredoka',sans-serif;font-size:54px;color:var(--coral);line-height:.5;
+    margin-top:6px;
+  }
+  .testi p{font-size:15px;line-height:1.6;color:var(--ink)}
+  .testi .stars{color:var(--yellow);font-size:16px;letter-spacing:2px}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(107,63,160,.18)}
+  .avatar{
+    width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:14px;
+    font-family:'Fredoka',sans-serif;flex-shrink:0;
+  }
+  .avatar.a1{background:linear-gradient(135deg,#E94B5A,#F08A2C)}
+  .avatar.a2{background:linear-gradient(135deg,#3FBFB0,#6B3FA0)}
+  .avatar.a3{background:linear-gradient(135deg,#FFC93C,#E94B5A)}
+  .testi-author .info strong{display:block;font-size:14px;color:var(--ink)}
+  .testi-author .info span{font-size:12px;color:var(--muted)}
+  @media(max-width:880px){.testi-grid{grid-template-columns:1fr}}
+
+  /* ============ BENEFICIOS ============ */
+  .benefits{background:linear-gradient(180deg,#FFF7EC 0%,#fff 100%)}
+  .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+  .benefit{
+    background:#fff;border-radius:24px;padding:36px 30px;
+    border:2px solid rgba(107,63,160,.08);
+    transition:border-color .3s, transform .3s, box-shadow .3s;
+  }
+  .benefit:hover{border-color:var(--coral);transform:translateY(-4px);box-shadow:0 18px 40px rgba(233,75,90,.10)}
+  .benefit .b-icon{
+    width:60px;height:60px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;color:#fff;margin-bottom:18px;
+  }
+  .benefit.b1 .b-icon{background:linear-gradient(135deg,#E94B5A,#F08A2C)}
+  .benefit.b2 .b-icon{background:linear-gradient(135deg,#3FBFB0,#6B3FA0)}
+  .benefit.b3 .b-icon{background:linear-gradient(135deg,#FFC93C,#E94B5A)}
+  .benefit h4{font-family:'Fredoka',sans-serif;font-size:22px;color:var(--ink);margin-bottom:10px}
+  .benefit p{font-size:14px;line-height:1.6;color:var(--muted)}
+  .benefit .stat{font-family:'Fredoka',sans-serif;font-size:38px;color:var(--purple);margin-top:14px;font-weight:700}
+  .benefit .stat small{font-family:'Poppins';font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:-2px}
+  @media(max-width:880px){.benefits-grid{grid-template-columns:1fr}}
+
+  /* ============ CTA FINAL ============ */
+  .cta-final{
+    background:linear-gradient(135deg,#6B3FA0 0%,#4E2A78 60%, #2a1a3e 100%);
+    color:#fff;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-final::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 15% 25%, #FFC93C 3px, transparent 4px),
+      radial-gradient(circle at 85% 30%, #3FBFB0 4px, transparent 5px),
+      radial-gradient(circle at 25% 80%, #E94B5A 3px, transparent 4px),
+      radial-gradient(circle at 90% 75%, #F08A2C 3px, transparent 4px),
+      radial-gradient(circle at 50% 15%, #FFC93C 2px, transparent 3px),
+      radial-gradient(circle at 60% 60%, #3FBFB0 2px, transparent 3px);
+    opacity:.5;
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  /* Subtle photo texture */
+  .cta-final::after{
+    content:"";position:absolute;inset:0;
+    background:url(https://picsum.photos/seed/final9/1600/800) center/cover;
+    opacity:.05;mix-blend-mode:luminosity;
+    pointer-events:none;
+  }
+  .cta-final .inner{position:relative;z-index:2}
+  .cta-final h2{
+    font-family:'Fredoka',sans-serif;font-size:clamp(36px,6vw,72px);
+    font-weight:700;line-height:1.05;letter-spacing:-.02em;
+    margin:0 auto;max-width:18ch;
+  }
+  .cta-final h2 .pop{color:var(--yellow)}
+  .cta-final h2 .pop2{color:#A5EFE7}
+  .cta-final p{margin:22px auto 32px;max-width:50ch;font-size:18px;opacity:.9;line-height:1.6}
+  .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn-wa{
+    background:#25D366;color:#fff;font-weight:600;font-size:16px;
+    padding:18px 32px;border-radius:999px;display:inline-flex;align-items:center;gap:12px;
+    box-shadow:0 14px 40px rgba(37,211,102,.45);transition:transform .25s, box-shadow .25s;
+  }
+  .btn-wa:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 50px rgba(37,211,102,.6)}
+  .btn-ghost{
+    background:transparent;color:#fff;font-weight:600;font-size:16px;
+    padding:18px 32px;border-radius:999px;border:2px solid rgba(255,255,255,.3);
+    display:inline-flex;align-items:center;gap:10px;
+    transition:background .25s, border-color .25s;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:#1d0f33;color:rgba(255,255,255,.75);
+    padding:60px 28px 30px;
+  }
+  .foot-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .foot-brand img{width:54px;height:54px;border-radius:12px;margin-bottom:14px}
+  .foot-brand h4{font-family:'Fredoka',sans-serif;color:#fff;font-size:20px}
+  .foot-brand p{font-size:13px;line-height:1.6;margin-top:10px;max-width:36ch}
+  .foot-col h5{color:#fff;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+  .foot-col a{display:block;font-size:14px;padding:4px 0;opacity:.75;transition:opacity .2s}
+  .foot-col a:hover{opacity:1;color:var(--yellow)}
+  .foot-bottom{
+    max-width:1200px;margin:40px auto 0;padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;flex-wrap:wrap;gap:12px;
+  }
+  @media(max-width:880px){.foot-inner{grid-template-columns:1fr 1fr}}
+
+  /* ============ FLOATING WHATSAPP ============ */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:90;
+    width:64px;height:64px;border-radius:50%;
+    background:#25D366;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(37,211,102,.5);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .wa-float:hover{transform:scale(1.1) rotate(-6deg);box-shadow:0 14px 40px rgba(37,211,102,.7)}
+  .wa-float::before{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    background:rgba(37,211,102,.45);z-index:-1;
+    animation:pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(.9);opacity:.7}
+    100%{transform:scale(1.4);opacity:0}
+  }
+  .wa-float svg{width:32px;height:32px}
+  .wa-tooltip{
+    position:fixed;bottom:34px;right:100px;z-index:89;
+    background:#fff;color:var(--ink);padding:12px 18px;border-radius:14px;
+    font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.15);
+    opacity:0;transform:translateX(10px);pointer-events:none;
+    transition:opacity .3s, transform .3s;
+    white-space:nowrap;
+  }
+  .wa-tooltip.show{opacity:1;transform:translateX(0)}
+  .wa-tooltip::after{
+    content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%) rotate(45deg);
+    width:12px;height:12px;background:#fff;
+  }
+
+  /* ============ MODAL PAGO ============ */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(29,15,51,.78);backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto}
+  .modal{
+    background:#fff;border-radius:28px;width:100%;max-width:920px;
+    max-height:92vh;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1.2fr;
+    transform:translateY(20px) scale(.97);transition:transform .35s ease;
+    box-shadow:0 40px 80px rgba(0,0,0,.4);
+  }
+  .modal-overlay.open .modal{transform:translateY(0) scale(1)}
+  .modal-side{
+    background:linear-gradient(160deg,#6B3FA0 0%,#4E2A78 60%,#2a1a3e 100%);
+    color:#fff;padding:36px 32px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .modal-side::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 20%, #FFC93C 2px, transparent 3px),
+      radial-gradient(circle at 80% 60%, #3FBFB0 2.5px, transparent 3px),
+      radial-gradient(circle at 30% 85%, #E94B5A 2px, transparent 3px);
+    opacity:.4;
+  }
+  .modal-side > *{position:relative;z-index:2}
+  .modal-side .ms-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+  .modal-side h3{font-family:'Fredoka',sans-serif;font-size:30px;line-height:1.05;font-weight:700}
+  .modal-summary{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+  .summary-row{display:flex;justify-content:space-between;font-size:14px;opacity:.9}
+  .summary-row.divider{border-top:1px dashed rgba(255,255,255,.2);padding-top:14px;margin-top:6px}
+  .summary-row.total{font-size:22px;font-weight:700;font-family:'Fredoka',sans-serif;opacity:1;margin-top:10px}
+  .modal-side .perks{margin-top:auto;padding-top:24px;font-size:13px;opacity:.85;line-height:1.6}
+  .modal-side .perks li{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+  .modal-side .perks svg{flex-shrink:0;margin-top:2px;color:#A5EFE7}
+
+  .modal-form{padding:36px 32px;overflow-y:auto;max-height:92vh}
+  .modal-form .mf-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .modal-form h4{font-family:'Fredoka',sans-serif;font-size:22px;color:var(--ink)}
+  .close-btn{
+    width:36px;height:36px;border-radius:50%;background:rgba(107,63,160,.1);
+    color:var(--purple);display:flex;align-items:center;justify-content:center;
+    transition:background .2s;
+  }
+  .close-btn:hover{background:rgba(107,63,160,.2)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border:1.5px solid rgba(107,63,160,.15);border-radius:12px;
+    font-family:'Poppins';font-size:14px;color:var(--ink);background:#fff;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(107,63,160,.08)
+  }
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qty-row{display:flex;align-items:center;justify-content:space-between;
+    padding:14px;background:rgba(107,63,160,.06);border-radius:14px;margin-bottom:10px}
+  .qty-row .qr-label{font-size:14px;font-weight:500;color:var(--ink)}
+  .qty-row .qr-price{font-size:12px;color:var(--muted)}
+  .qty-control{display:flex;align-items:center;gap:10px}
+  .qbtn{
+    width:32px;height:32px;border-radius:50%;background:#fff;color:var(--purple);
+    font-weight:700;font-size:18px;border:1.5px solid rgba(107,63,160,.15);
+    transition:background .15s, color .15s;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .qbtn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .qcount{font-family:'Fredoka',sans-serif;font-size:18px;color:var(--ink);min-width:24px;text-align:center}
+
+  .pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .pay-methods label{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:12px 6px;border:1.5px solid rgba(107,63,160,.15);border-radius:12px;
+    cursor:pointer;font-size:11px;font-weight:600;color:var(--ink);
+    transition:all .2s;
+  }
+  .pay-methods input{display:none}
+  .pay-methods label:has(input:checked){border-color:var(--purple);background:rgba(107,63,160,.06);color:var(--purple)}
+  .pay-methods .pi{font-size:20px}
+
+  .submit-pay{
+    width:100%;background:linear-gradient(135deg,#E94B5A 0%,#F08A2C 100%);
+    color:#fff;font-weight:700;font-size:15px;
+    padding:16px;border-radius:14px;
+    box-shadow:0 12px 30px rgba(233,75,90,.35);
+    transition:transform .2s, box-shadow .2s;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .submit-pay:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(233,75,90,.5)}
+  .secure-note{margin-top:14px;font-size:11px;color:var(--muted);text-align:center;display:flex;align-items:center;gap:6px;justify-content:center}
+  @media(max-width:780px){
+    .modal{grid-template-columns:1fr;max-height:95vh}
+    .modal-side{padding:24px}
+    .modal-form{padding:24px}
+  }
+
+  /* ============ ANIMATIONS ============ */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">
+    <img src="assets/logo-teatro.jpg" alt="México Vive el Teatro Infantil" />
+    <div>
+      <div class="nl-name">México Vive</div>
+      <div class="nl-sub">Teatro Infantil</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#obras">Obras</a>
+    <a href="#galeria">Galería</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20info%20sobre%20una%20funci%C3%B3n%20de%20teatro%20infantil" target="_blank" rel="noopener" class="nav-cta">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img src="assets/herospider.png" class="hero-img" alt="Teatro infantil — show de superhéroes" />
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🦸 Teatro infantil · Desde 1999 · +1,200 funciones</div>
+    <h1 class="hero-title">
+      Teatro infantil que convierte<br>
+      cualquier evento en una<br>
+      <em>aventura</em>
+    </h1>
+    <p class="hero-subtitle">
+      Obras llenas de magia, personajes y diversión para escuelas, cumpleaños y eventos familiares.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20cotizar%20una%20funci%C3%B3n%20de%20teatro%20infantil" target="_blank" rel="noopener" class="btn-hero-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar función por WhatsApp
+      </a>
+      <a href="#obras" class="btn-hero-sec">Ver obras disponibles ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    descubre más
+    <div class="sh-arrow"></div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="inner">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Lo que ofrecemos</span>
+        <h2 class="section-title">Tres formas de llevar <span class="accent">teatro</span> a los niños</h2>
+      </div>
+      <p class="section-sub">Adaptamos cada función al espacio, edad y objetivo. Producción profesional con elenco, vestuario, escenografía, audio e iluminación incluidos.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service s1 reveal">
+        <img src="https://picsum.photos/seed/school10/800/600" alt="" class="svc-photo" loading="lazy">
+        <div class="icon">🎭</div>
+        <div>
+          <div class="num">01 / SERVICIO</div>
+          <h3>Obras para escuelas</h3>
+          <p>Funciones presenciales en preescolares, primarias y secundarias. Currículum alineado con SEP y propuestas a la medida de tu plan escolar.</p>
+        </div>
+        <div class="features">
+          <span>Hasta 500 niños</span><span>Montaje incluido</span><span>Guía docente</span>
+        </div>
+      </div>
+      <div class="service s2 reveal">
+        <img src="https://picsum.photos/seed/party11/800/600" alt="" class="svc-photo" loading="lazy">
+        <div class="icon">🎈</div>
+        <div>
+          <div class="num">02 / SERVICIO</div>
+          <h3>Eventos privados</h3>
+          <p>Cumpleaños, posadas y celebraciones familiares. Show personalizado con el nombre del festejado, foto en escena y dinámicas con el público.</p>
+        </div>
+        <div class="features">
+          <span>30–80 invitados</span><span>Personalizable</span><span>Recuerdo gratis</span>
+        </div>
+      </div>
+      <div class="service s3 reveal">
+        <img src="https://picsum.photos/seed/edu12/800/600" alt="" class="svc-photo" loading="lazy">
+        <div class="icon">📚</div>
+        <div>
+          <div class="num">03 / SERVICIO</div>
+          <h3>Shows educativos</h3>
+          <p>Valores, ciencia, salud, inclusión y medio ambiente. Material didáctico que se queda con el plantel después de la función.</p>
+        </div>
+        <div class="features">
+          <span>30–60 min</span><span>Bilingüe</span><span>Manual incluido</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBRAS -->
+<section class="section obras-section" id="obras">
+  <div class="inner">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Cartelera 2026</span>
+        <h2 class="section-title">Obras <span class="accent teal">disponibles</span> esta temporada</h2>
+      </div>
+      <p class="section-sub">Seis montajes listos para gira. Reserva con 2 semanas de anticipación.</p>
+    </div>
+    <div class="obras-grid">
+
+      <article class="obra o1 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/forest101/800/600" alt="El Bosque de los Sueños" class="obra-photo" loading="lazy">
+          <span class="badge">Aventura</span>
+          <span class="obra-titulo">El Bosque<br>de los Sueños</span>
+        </div>
+        <div class="obra-body">
+          <h4>El Bosque de los Sueños</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 3 – 7 años</span>
+            <span class="meta-pill teal">⏱ 45 min</span>
+            <span class="meta-pill coral">🎭 5 actores</span>
+          </div>
+          <p>Una niña se pierde en un bosque mágico donde aprende sobre la valentía y la amistad.</p>
+          <div class="obra-foot">
+            <div class="price">$8,500<small>por función</small></div>
+            <button class="obra-btn" data-obra="El Bosque de los Sueños" data-precio="8500">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="obra o2 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/hero102/800/600" alt="Capitán Reciclaje" class="obra-photo" loading="lazy">
+          <span class="badge">Educativa</span>
+          <span class="obra-titulo">Capitán<br>Reciclaje</span>
+        </div>
+        <div class="obra-body">
+          <h4>Capitán Reciclaje</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 5 – 10 años</span>
+            <span class="meta-pill teal">⏱ 50 min</span>
+            <span class="meta-pill coral">🎭 4 actores</span>
+          </div>
+          <p>Un superhéroe enseña a cuidar el planeta con humor, canciones y mucha interacción.</p>
+          <div class="obra-foot">
+            <div class="price">$9,200<small>por función</small></div>
+            <button class="obra-btn" data-obra="Capitán Reciclaje" data-precio="9200">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="obra o3 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/princess103/800/600" alt="La Princesa y el Dragón" class="obra-photo" loading="lazy">
+          <span class="badge">Clásico</span>
+          <span class="obra-titulo">La Princesa<br>y el Dragón</span>
+        </div>
+        <div class="obra-body">
+          <h4>La Princesa y el Dragón</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 4 – 9 años</span>
+            <span class="meta-pill teal">⏱ 55 min</span>
+            <span class="meta-pill coral">🎭 6 actores</span>
+          </div>
+          <p>Una princesa rompe estereotipos y se gana la amistad de un dragón temido por todos.</p>
+          <div class="obra-foot">
+            <div class="price">$10,500<small>por función</small></div>
+            <button class="obra-btn" data-obra="La Princesa y el Dragón" data-precio="10500">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="obra o4 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/pinocho104/800/600" alt="Pinocho en México" class="obra-photo" loading="lazy">
+          <span class="badge">Valores</span>
+          <span class="obra-titulo">Pinocho<br>en México</span>
+        </div>
+        <div class="obra-body">
+          <h4>Pinocho en México</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 4 – 8 años</span>
+            <span class="meta-pill teal">⏱ 50 min</span>
+            <span class="meta-pill coral">🎭 5 actores</span>
+          </div>
+          <p>Versión mexicana del clásico, con mariachi, alebrijes y mucha imaginación.</p>
+          <div class="obra-foot">
+            <div class="price">$9,800<small>por función</small></div>
+            <button class="obra-btn" data-obra="Pinocho en México" data-precio="9800">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="obra o5 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/music105/800/600" alt="A Cantar con Memo" class="obra-photo" loading="lazy">
+          <span class="badge">Musical</span>
+          <span class="obra-titulo">¡A Cantar<br>con Memo!</span>
+        </div>
+        <div class="obra-body">
+          <h4>¡A Cantar con Memo!</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 3 – 6 años</span>
+            <span class="meta-pill teal">⏱ 40 min</span>
+            <span class="meta-pill coral">🎭 3 actores</span>
+          </div>
+          <p>Concierto teatral con canciones originales que enseñan números, colores y emociones.</p>
+          <div class="obra-foot">
+            <div class="price">$7,500<small>por función</small></div>
+            <button class="obra-btn" data-obra="A Cantar con Memo" data-precio="7500">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="obra o6 reveal">
+        <div class="obra-img">
+          <img src="https://picsum.photos/seed/lalo106/800/600" alt="El Mundo de Lalo" class="obra-photo" loading="lazy">
+          <span class="badge">Inclusión</span>
+          <span class="obra-titulo">El Mundo<br>de Lalo</span>
+        </div>
+        <div class="obra-body">
+          <h4>El Mundo de Lalo</h4>
+          <div class="obra-meta">
+            <span class="meta-pill">👶 6 – 12 años</span>
+            <span class="meta-pill teal">⏱ 55 min</span>
+            <span class="meta-pill coral">🎭 5 actores</span>
+          </div>
+          <p>Historia sobre la diversidad y el respeto, con intérprete de lengua de señas en escena.</p>
+          <div class="obra-foot">
+            <div class="price">$11,000<small>por función</small></div>
+            <button class="obra-btn" data-obra="El Mundo de Lalo" data-precio="11000">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DETRÁS DEL TELÓN (nueva sección editorial) -->
+<section class="section behind-curtain" id="galeria" style="padding-top:100px;padding-bottom:100px;padding-left:28px;padding-right:28px;">
+  <div class="bc-inner">
+
+    <!-- Header -->
+    <div class="bc-head reveal">
+      <div>
+        <div class="bc-eyebrow">✦ Detrás del telón</div>
+        <h2 class="bc-title">Cada función se prepara<br><span>con detalle</span></h2>
+        <p class="bc-sub">Para crear una experiencia segura, divertida y memorable para chicos y grandes.</p>
+      </div>
+      <a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20cotizar%20una%20funci%C3%B3n%20de%20teatro%20infantil" target="_blank" rel="noopener" class="btn-hero-wa" style="flex-shrink:0;align-self:flex-end">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar ahora
+      </a>
+    </div>
+
+    <!-- Layout editorial: foto grande + foto secundaria -->
+    <div class="bc-layout reveal">
+
+      <!-- Foto principal -->
+      <div class="bc-main-photo">
+        <img src="https://picsum.photos/seed/behind1/900/700" alt="Actores preparándose antes de escena" loading="lazy" />
+        <div class="bc-photo-caption">
+          <strong>El momento antes de salir a escena</strong>
+          Preparación, concentración y emoción real
+        </div>
+      </div>
+
+      <!-- Foto secundaria superior -->
+      <div class="bc-side-photo">
+        <img src="https://picsum.photos/seed/behind2/800/500" alt="Niños viendo la obra de teatro" loading="lazy" />
+        <div class="bc-side-tag">Reacción del público</div>
+      </div>
+
+      <!-- Foto secundaria inferior -->
+      <div class="bc-side-photo">
+        <img src="https://picsum.photos/seed/behind3/800/500" alt="Escenario con luces teatrales" loading="lazy" />
+        <div class="bc-side-tag">Escenografía en vivo</div>
+      </div>
+
+    </div>
+
+    <!-- Tarjetas de valor -->
+    <div class="bc-cards reveal">
+
+      <div class="bc-card c1">
+        <div class="bc-card-icon">🎨</div>
+        <h4>Producción cuidada</h4>
+        <p>Cada obra se prepara con atención en vestuario, personajes, música y ritmo escénico.</p>
+      </div>
+
+      <div class="bc-card c2">
+        <div class="bc-card-icon">✨</div>
+        <h4>Experiencia para niños</h4>
+        <p>Creamos funciones dinámicas, seguras y entretenidas para mantener la atención de los pequeños.</p>
+      </div>
+
+      <div class="bc-card c3">
+        <div class="bc-card-icon">💛</div>
+        <h4>Momentos memorables</h4>
+        <p>No solo presentamos una obra, creamos recuerdos que los niños y familias se llevan a casa.</p>
+      </div>
+
+    </div>
+
+    <!-- Fila de fotos de galería -->
+    <div class="bc-gallery-row reveal">
+
+      <div class="bc-gphoto">
+        <img src="https://picsum.photos/seed/behind4/700/525" alt="Vestuario y personajes infantiles" loading="lazy" />
+        <div class="bc-gphoto-label">Vestuario de personajes</div>
+      </div>
+
+      <div class="bc-gphoto">
+        <img src="https://picsum.photos/seed/behind5/700/525" alt="Familia disfrutando la obra" loading="lazy" />
+        <div class="bc-gphoto-label">Familias en función</div>
+      </div>
+
+      <div class="bc-gphoto">
+        <img src="https://picsum.photos/seed/behind6/700/525" alt="Producción teatral escolar" loading="lazy" />
+        <div class="bc-gphoto-label">Gira escolar 2025</div>
+      </div>
+
+    </div>
+
+    <!-- CTA inferior -->
+    <div class="bc-cta-row reveal">
+      <p>¿Quieres vivir esta experiencia en tu escuela o evento? Cotiza hoy sin compromiso.</p>
+      <a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20cotizar%20una%20funci%C3%B3n%20de%20teatro%20infantil" target="_blank" rel="noopener" class="btn-hero-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar función por WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testimonios-section" id="testimonios">
+  <div class="inner" style="position:relative;z-index:1">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Testimonios</span>
+        <h2 class="section-title">Lo que dicen <span class="accent orange">los papás</span> y maestros</h2>
+      </div>
+      <p class="section-sub">Más de 1,200 funciones y 350 escuelas que repiten año con año.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>Los niños quedaron encantados. La obra fue divertida y dejó un mensaje claro sobre el cuidado del planeta. Volveremos a contratarlos sin duda.</p>
+        <div class="testi-author">
+          <div class="avatar a1">MP</div>
+          <div class="info"><strong>María Pérez</strong><span>Directora · Colegio Andersen</span></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>El cumpleaños de mi hija fue inolvidable. El elenco interactuó con todos los niños y el detalle del nombre dentro del show fue mágico.</p>
+        <div class="testi-author">
+          <div class="avatar a2">JL</div>
+          <div class="info"><strong>Jorge López</strong><span>Papá · CDMX</span></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>Profesionalismo de inicio a fin. Llegaron puntuales, montaron rápido y la calidad escénica fue de primer nivel. Súper recomendados.</p>
+        <div class="testi-author">
+          <div class="avatar a3">SR</div>
+          <div class="info"><strong>Sandra Ramírez</strong><span>Coord. cultural · Inst. Cumbres</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="section benefits">
+  <div class="inner">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Por qué nosotros</span>
+        <h2 class="section-title"><span class="accent">26 años</span> haciendo reír y aprender</h2>
+      </div>
+      <p class="section-sub">El primer escenario en la vida de muchos niños mexicanos. Eso es responsabilidad y privilegio.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit b1 reveal">
+        <div class="b-icon">👧</div>
+        <h4>Experiencia con niños</h4>
+        <p>Elenco capacitado en pedagogía teatral y manejo de grupos infantiles. Sabemos cómo captar y mantener su atención.</p>
+        <div class="stat">+1,200<small>funciones realizadas</small></div>
+      </div>
+      <div class="benefit b2 reveal">
+        <div class="b-icon">⭐</div>
+        <h4>Profesionalismo</h4>
+        <p>Equipo técnico propio, vestuario certificado, pólizas de responsabilidad civil y puntualidad sin excepciones.</p>
+        <div class="stat">350+<small>escuelas confían en nosotros</small></div>
+      </div>
+      <div class="benefit b3 reveal">
+        <div class="b-icon">🎯</div>
+        <h4>Adaptabilidad</h4>
+        <p>Adecuamos guion, duración y montaje a tu espacio: patio, auditorio, jardín o salón. Sin requerimientos imposibles.</p>
+        <div class="stat">100%<small>funciones a la medida</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section cta-final" id="contacto">
+  <div class="inner">
+    <h2>¿Listo para llenar de <span class="pop">risas</span> y <span class="pop2">aplausos</span> a tus niños?</h2>
+    <p>Cotización en menos de 2 horas por WhatsApp. Sin compromiso. Disponibilidad confirmada el mismo día.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20cotizar%20una%20funci%C3%B3n" target="_blank" rel="noopener" class="btn-wa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar función por WhatsApp
+      </a>
+      <button class="btn-ghost" id="openPay">
+        🎟  Apartar boletos en línea
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo-teatro.jpg" alt="México Vive el Teatro Infantil" />
+      <h4>México Vive el Teatro Infantil</h4>
+      <p>Producciones de teatro infantil itinerante desde 1999. Cobertura en CDMX, EdoMéx, Querétaro y Puebla.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Sitio</h5>
+      <a href="#servicios">Servicios</a>
+      <a href="#obras">Obras</a>
+      <a href="#galeria">Galería</a>
+      <a href="#testimonios">Testimonios</a>
+    </div>
+    <div class="foot-col">
+      <h5>Contacto</h5>
+      <a href="https://wa.me/525500000000" target="_blank">+52 55 0000 0000</a>
+      <a href="mailto:hola@mexicovive.mx">hola@mexicovive.mx</a>
+      <a href="#">Av. Insurgentes Sur, CDMX</a>
+    </div>
+    <div class="foot-col">
+      <h5>Redes</h5>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 México Vive el Teatro Infantil · Todos los derechos reservados</span>
+    <span>Hecho con 🎭 desde 1999</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20info%20sobre%20una%20funci%C3%B3n%20de%20teatro" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<div class="wa-tooltip" id="waTooltip">¿Te ayudamos? · Respuesta en 2 minutos</div>
+
+<!-- MODAL PAGO -->
+<div class="modal-overlay" id="modalPay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <aside class="modal-side">
+      <div class="ms-eyebrow">Reservación</div>
+      <h3 id="payTitle">Apartar función</h3>
+
+      <div class="modal-summary">
+        <div class="summary-row"><span>Obra</span><strong id="sumObra">El Bosque de los Sueños</strong></div>
+        <div class="summary-row"><span>Boletos generales × <span id="sumQ1">0</span></span><span id="sumP1">$0</span></div>
+        <div class="summary-row"><span>Boletos VIP × <span id="sumQ2">0</span></span><span id="sumP2">$0</span></div>
+        <div class="summary-row"><span>Función completa × <span id="sumQ3">0</span></span><span id="sumP3">$0</span></div>
+        <div class="summary-row divider"><span>Subtotal</span><span id="sumSub">$0</span></div>
+        <div class="summary-row"><span>IVA (16%)</span><span id="sumIva">$0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="sumTotal">$0</span></div>
+      </div>
+
+      <ul class="perks">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Confirmación inmediata por correo y WhatsApp</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Cambio de fecha sin costo hasta 7 días antes</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Factura disponible al instante</li>
+      </ul>
+    </aside>
+
+    <form class="modal-form" id="payForm">
+      <div class="mf-head">
+        <h4>Datos de tu reservación</h4>
+        <button type="button" class="close-btn" id="closePay">✕</button>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Nombre completo</label>
+          <input type="text" required placeholder="María Pérez" />
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <input type="tel" required placeholder="55 1234 5678" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Correo</label>
+          <input type="email" required placeholder="maria@correo.com" />
+        </div>
+        <div class="field">
+          <label>Tipo de evento</label>
+          <select required>
+            <option>Escuela</option><option>Cumpleaños</option><option>Evento corporativo</option><option>Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Fecha tentativa</label>
+          <input type="date" required />
+        </div>
+        <div class="field">
+          <label>Ciudad</label>
+          <input type="text" required placeholder="CDMX" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Boletos</label>
+        <div class="qty-row">
+          <div>
+            <div class="qr-label">Boleto general</div>
+            <div class="qr-price">$180 · acceso al show</div>
+          </div>
+          <div class="qty-control">
+            <button type="button" class="qbtn" data-q="1" data-d="-1">−</button>
+            <span class="qcount" id="q1">0</span>
+            <button type="button" class="qbtn" data-q="1" data-d="1">+</button>
+          </div>
+        </div>
+        <div class="qty-row">
+          <div>
+            <div class="qr-label">Boleto VIP</div>
+            <div class="qr-price">$320 · primera fila + foto en escena</div>
+          </div>
+          <div class="qty-control">
+            <button type="button" class="qbtn" data-q="2" data-d="-1">−</button>
+            <span class="qcount" id="q2">0</span>
+            <button type="button" class="qbtn" data-q="2" data-d="1">+</button>
+          </div>
+        </div>
+        <div class="qty-row">
+          <div>
+            <div class="qr-label">Función completa</div>
+            <div class="qr-price" id="qr3price">$8,500 · obra exclusiva para tu evento</div>
+          </div>
+          <div class="qty-control">
+            <button type="button" class="qbtn" data-q="3" data-d="-1">−</button>
+            <span class="qcount" id="q3">0</span>
+            <button type="button" class="qbtn" data-q="3" data-d="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Método de pago</label>
+        <div class="pay-methods">
+          <label><input type="radio" name="pay" value="card" checked /><span class="pi">💳</span><span>Tarjeta</span></label>
+          <label><input type="radio" name="pay" value="oxxo" /><span class="pi">🏪</span><span>OXXO</span></label>
+          <label><input type="radio" name="pay" value="spei" /><span class="pi">🏦</span><span>SPEI</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Comentarios (opcional)</label>
+        <textarea rows="2" placeholder="Nombre del festejado, requerimientos especiales…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-pay">
+        Pagar y confirmar reservación →
+      </button>
+      <div class="secure-note">
+        🔒 Pago seguro · Encriptación SSL · No guardamos datos de tarjeta
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* Hero: sin JS — imagen fija con animación CSS */
+
+/* ============ NAV scroll style ============ */
+(function(){
+  const nav = document.getElementById('nav');
+  function update(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ============ Reveal on scroll ============ */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.10 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ============ WhatsApp tooltip ============ */
+(function(){
+  const tip = document.getElementById('waTooltip');
+  setTimeout(() => tip.classList.add('show'), 4000);
+  setTimeout(() => tip.classList.remove('show'), 9000);
+})();
+
+/* ============ Payment Modal ============ */
+(function(){
+  const modal = document.getElementById('modalPay');
+  const close = document.getElementById('closePay');
+  const openBtn = document.getElementById('openPay');
+  const sumObra = document.getElementById('sumObra');
+  const qr3price = document.getElementById('qr3price');
+
+  let currentObra = 'El Bosque de los Sueños';
+  let currentPrecio = 8500;
+
+  const PRICES = { 1: 180, 2: 320, 3: () => currentPrecio };
+  const counts = { 1: 0, 2: 0, 3: 0 };
+
+  function fmt(n){ return '$' + n.toLocaleString('es-MX'); }
+  function recompute(){
+    const p1 = counts[1] * PRICES[1];
+    const p2 = counts[2] * PRICES[2];
+    const p3 = counts[3] * PRICES[3]();
+    const sub = p1 + p2 + p3;
+    const iva = Math.round(sub * 0.16);
+    const tot = sub + iva;
+    document.getElementById('q1').textContent = counts[1];
+    document.getElementById('q2').textContent = counts[2];
+    document.getElementById('q3').textContent = counts[3];
+    document.getElementById('sumQ1').textContent = counts[1];
+    document.getElementById('sumQ2').textContent = counts[2];
+    document.getElementById('sumQ3').textContent = counts[3];
+    document.getElementById('sumP1').textContent = fmt(p1);
+    document.getElementById('sumP2').textContent = fmt(p2);
+    document.getElementById('sumP3').textContent = fmt(p3);
+    document.getElementById('sumSub').textContent = fmt(sub);
+    document.getElementById('sumIva').textContent = fmt(iva);
+    document.getElementById('sumTotal').textContent = fmt(tot);
+    qr3price.textContent = fmt(currentPrecio) + ' · obra exclusiva para tu evento';
+  }
+
+  document.querySelectorAll('.qbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      const q = b.dataset.q, d = parseInt(b.dataset.d, 10);
+      counts[q] = Math.max(0, counts[q] + d);
+      recompute();
+    });
+  });
+
+  function open(obra, precio){
+    if (obra){ currentObra = obra; sumObra.textContent = obra; document.getElementById('payTitle').textContent = 'Apartar — ' + obra; }
+    if (precio){ currentPrecio = precio; }
+    counts[1]=0; counts[2]=0; counts[3]=1;
+    recompute();
+    modal.classList.add('open');
+  }
+  function closeM(){ modal.classList.remove('open'); }
+
+  close.addEventListener('click', closeM);
+  modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+  openBtn.addEventListener('click', () => open());
+
+  document.querySelectorAll('.obra-btn').forEach(b => {
+    b.addEventListener('click', () => open(b.dataset.obra, parseInt(b.dataset.precio, 10)));
+  });
+
+  document.getElementById('payForm').addEventListener('submit', e => {
+    e.preventDefault();
+    closeM();
+    setTimeout(() => alert('¡Listo! Te llegará la confirmación por WhatsApp en unos minutos.'), 200);
+  });
+})();
+</script>
+</body>
+</html>
